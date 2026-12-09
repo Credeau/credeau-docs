@@ -814,6 +814,220 @@ CRIF provides credit reports through multiple JSON format variations including C
     }
 }
 ```
+### `crif_hardpull_v3`
+
+```json
+{
+    "data": {
+        "cCRResponse": {
+            "status": "SUCCESS",
+            "cIRReportDataLst": [
+                {
+                    "cIRReportData": {
+                        "iDAndContactInfo": {
+                            "personalInfo": {
+                                "name": {
+                                    "fullName": "XXXXX"
+                                },
+                                "dateOfBirth": "2000-01-18",
+                                "gender": "MALE",
+                                "occupation": "SALARIED",
+                                "totalIncome": "25000"
+                            },
+                            "identityInfo": {
+                                "pANId": [
+                                    {
+                                        "idNumber": "XXXXXX",
+                                        "reportedDate": "2026-04-07"
+                                    }
+                                ],
+                                "passport": [],
+                                "voterID": [],
+                                "driverLicense": [],
+                                "nationalIDCard": [],
+                                "rationCard": [],
+                                "otherId": []
+                            },
+                            "addressInfo": [
+                                {
+                                    "type": "Residence",
+                                    "address": "ADARSH NAGAR ROAD N 3 PATNA",
+                                    "state": "BR",
+                                    "postal": "801505",
+                                    "reportedDate": "2026-03-15"
+                                }
+                            ],
+                            "phoneInfo": [
+                                {
+                                    "typeCode": "M",
+                                    "number": "0000000000",
+                                    "reportedDate": "2026-03-31"
+                                }
+                            ],
+                            "emailAddressInfo": [
+                                {
+                                    "emailAddress": "someone@gmail.com",
+                                    "reportedDate": "2026-04-07"
+                                }
+                            ]
+                        },
+                        "scoreDetails": [
+                            {
+                                "name": "PERFORM CONSUMER 2.2",
+                                "type": "ERS",
+                                "version": "2.2",
+                                "value": "594"
+                            }
+                        ],
+                        "retailAccountDetails": [
+                            {
+                                "accountNumber": "XXXX",
+                                "institution": "XXXX",
+                                "accountType": "Personal Loan",
+                                "ownershipType": "Individual",
+                                "accountStatus": "Current Account",
+                                "suitFiledStatus": "",
+                                "dateOpened": "2026-03-05",
+                                "dateClosed": "",
+                                "dateReported": "2026-03-31",
+                                "lastPaymentDate": "2026-03-10",
+                                "sanctionAmount": "1221",
+                                "highCredit": "1221",
+                                "creditLimit": "",
+                                "cashLimit": "",
+                                "balance": "980",
+                                "pastDueAmount": "0",
+                                "writeOffAmount": "",
+                                "settlementAmount": "",
+                                "lastPayment": "250",
+                                "interestRate": "41.76",
+                                "installmentAmount": "250",
+                                "repaymentTenure": "6",
+                                "termFrequency": "Monthly",
+                                "collateralType": "",
+                                "collateralValue": "",
+                                "history48Months": [
+                                    {
+                                        "key": "03-26",
+                                        "paymentStatus": "000"
+                                    },
+                                    {
+                                        "key": "02-26",
+                                        "paymentStatus": "000"
+                                    }
+                                ]
+                            }
+                        ],
+                        "enquiries": [
+                            {
+                                "date": "2026-04-15",
+                                "institution": "XXXX",
+                                "amount": "0",
+                                "requestPurpose": "Personal Loan"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
+```
+
+
+### `crif_hardpull_v4`
+
+```json
+{
+    "data": {
+        "creditScore": "594",
+        "rawCreditReport": {
+            "creditDetails": {
+                "userCreditDetails": {
+                    "firstName": "XXXXX",
+                    "middleName": "",
+                    "lastName": "XXXXX",
+                    "dateOfBirth": "2000-01-18",
+                    "address": "ADARSH NAGAR ROAD N 3 PATNA 801505 BR",
+                    "pan": "XXXXXX",
+                    "mobileNumber": "0000000000",
+                    "emailAddress": "someone@gmail.com"
+                },
+                "creditSummary": {
+                    "totalAccounts": 15,
+                    "activeAccounts": 12,
+                    "overdueAccounts": 1,
+                    "totalCurrentBalance": 0,
+                    "totalSanctionedAmount": 0,
+                    "totalPastDueAmount": 0
+                },
+                "accountDetails": [
+                    {
+                        "accountNumber": "XXXX",
+                        "institution": "XXXX",
+                        "accountType": "Personal Loan",
+                        "ownershipType": "Individual",
+                        "accountStatus": "Active",
+                        "suitFiledStatus": "",
+                        "dateOpened": "2026-03-05",
+                        "dateClosed": "",
+                        "dateReported": "2026-03-31",
+                        "lastPaymentDate": "2026-03-10",
+                        "sanctionAmount": "1221",
+                        "highCreditAmount": "1221",
+                        "creditLimit": "",
+                        "cashLimit": "",
+                        "balance": "980",
+                        "pastDueAmount": "0",
+                        "writeOffAmount": "",
+                        "settlementAmount": "",
+                        "lastPayment": "250",
+                        "interestRate": "41.76",
+                        "installmentAmount": "250",
+                        "repaymentTenure": "6",
+                        "collateralType": "",
+                        "collateralValue": ""
+                    }
+                ],
+                "enquiryHistory": [
+                    {
+                        "enquiryDate": "2026-04-15",
+                        "enquiryInstitution": "XXXX",
+                        "enquiryPurpose": "Personal Loan",
+                        "enquiryAmount": "0"
+                    }
+                ]
+            },
+            "bureauResponse": {
+                "CCRResponse": {
+                    "CIRReportDataLst": [
+                        {
+                            "CIRReportData": {
+                                "RetailAccountDetails": [
+                                    {
+                                        "institution": "XXXX",
+                                        "accountType": "Personal Loan",
+                                        "History48Months": [
+                                            {
+                                                "key": "03-26",
+                                                "DaysPastDue": "0"
+                                            },
+                                            {
+                                                "key": "02-26",
+                                                "DaysPastDue": "0"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+```
 
 
 ### `crif_json`
@@ -1662,6 +1876,784 @@ CRIF provides credit reports through multiple JSON format variations including C
                 }
             }
         ]
+    }
+}
+```
+
+
+### `crif_json_v4`
+
+```json
+{
+    "result_json": {
+        "credit_report": {
+            "header": {
+                "date_of_request": "18-04-2026",
+                "date_of_issue": "18-04-2026",
+                "report_id": "",
+                "batch_id": "",
+                "status": "SUCCESS"
+            },
+            "personal_info_variation": {
+                "name_variations": {
+                    "variation": [
+                        {
+                            "value": "XXXXX",
+                            "reported_date": "15-04-2026"
+                        }
+                    ]
+                },
+                "address_variations": {
+                    "variation": [
+                        {
+                            "value": "S/O: XXXXX, ADARSH NAGAR, ROAD N 3, PHULWARI, PATNA, BIHAR, INDIA, 801505 801505 BR",
+                            "reported_date": "15-03-2026"
+                        }
+                    ]
+                },
+                "pan_variations": {
+                    "variation": {
+                        "value": "XXXXXX",
+                        "reported_date": "07-04-2026"
+                    }
+                },
+                "uid_variations": "",
+                "ration_card_variations": "",
+                "passport_variations": "",
+                "voter_id_variations": "",
+                "driving_license_variations": "",
+                "date_of_birth_variations": {
+                    "variation": [
+                        {
+                            "value": "18-01-2000",
+                            "reported_date": "31-03-2026"
+                        }
+                    ]
+                },
+                "phone_number_variations": {
+                    "variation": [
+                        {
+                            "value": "0000000000",
+                            "reported_date": "31-03-2026"
+                        }
+                    ]
+                },
+                "email_variations": {
+                    "variation": {
+                        "value": "someone@gmail.com",
+                        "reported_date": "07-04-2026"
+                    }
+                }
+            },
+            "account_summary": {
+                "derived_attributes": {
+                    "inquries_in_last_six_months": "7",
+                    "length_of_credit_history_year": "2",
+                    "length_of_credit_history_month": "5",
+                    "average_account_age_year": "0",
+                    "average_account_age_month": "4",
+                    "new_accounts_in_last_six_months": "13",
+                    "new_delinq_account_in_last_six_months": "1"
+                },
+                "primary_accounts_summary": {
+                    "primary_number_of_accounts": "15",
+                    "primary_active_number_of_accounts": "12",
+                    "primary_overdue_number_of_accounts": "1",
+                    "primary_secured_number_of_accounts": "0",
+                    "primary_unsecured_number_of_accounts": "15",
+                    "primary_untagged_number_of_accounts": "0",
+                    "primary_current_balance": "0",
+                    "primary_sanctioned_amount": "0",
+                    "primary_disbursed_amount": "0"
+                },
+                "secondary_accounts_summary": {
+                    "secondary_number_of_accounts": "0",
+                    "secondary_active_number_of_accounts": "0",
+                    "secondary_overdue_number_of_accounts": "0",
+                    "secondary_secured_number_of_accounts": "0",
+                    "secondary_unsecured_number_of_accounts": "0",
+                    "secondary_untagged_number_of_accounts": "0",
+                    "secondary_current_balance": "0",
+                    "secondary_sanctioned_amount": "0",
+                    "secondary_disbursed_amount": "0"
+                }
+            },
+            "employment_details": {
+                "acct_type": "Personal Loan",
+                "date_reported": "31-03-2026",
+                "occupation": "SALARIED"
+            },
+            "response": [
+                {
+                    "acct_number": "XXXX",
+                    "credit_guarantor": "XXXX",
+                    "acct_type": "Personal Loan",
+                    "date_reported": "31-03-2026",
+                    "ownership_ind": "Individual",
+                    "account_status": "Closed",
+                    "disbursed_amt": "1,221",
+                    "disbursed_dt": "05-03-2026",
+                    "last_payment_date": "10-03-2026",
+                    "closed_date": "10-03-2026",
+                    "installment_amt": "0/Monthly",
+                    "overdue_amt": "0",
+                    "write_off_amt": "0",
+                    "principal_write_off_amt": null,
+                    "settlement_amt": null,
+                    "current_bal": "0",
+                    "combined_payment_history": "Mar:2026,000/XXX|Feb:2026,000/XXX|",
+                    "matched_type": "PRIMARY",
+                    "linked_accounts": "",
+                    "security_details": "",
+                    "security_status": "Un-Secured",
+                    "account_remarks": null,
+                    "acct_in_dispute": null,
+                    "suit_filed_wilful_default_status": "No Suit filed",
+                    "written_off_settled_status": null,
+                    "write_off_dt": null,
+                    "suit_filed_dt": null,
+                    "last_paid_amount": "1,313",
+                    "obligation": null,
+                    "original_term": "0",
+                    "term_to_maturity": "0",
+                    "actual_payment": "1,313",
+                    "repayment_tenure": "6",
+                    "interest_rate": "41.76",
+                    "credit_limit": "",
+                    "cash_limit": "",
+                    "occupation": "Salaried",
+                    "income_frequency": "",
+                    "income_amount": ""
+                }
+            ],
+            "inquiry_history": {
+                "history": [
+                    {
+                        "member_name": "XXXX",
+                        "purpose": "Personal Loan",
+                        "amount": "0",
+                        "remark": "—",
+                        "inquiry_date": "15-04-2026"
+                    }
+                ]
+            },
+            "scores": {
+                "score_type": "PERFORM CONSUMER 2.2",
+                "score_value": "594",
+                "score_factors": "SF12|SF32|"
+            }
+        }
+    }
+}
+```
+
+
+### `crif_json_v5`
+
+```json
+{
+    "INDV-REPORT-FILE": {
+        "INDV-REPORTS": {
+            "INDV-REPORT": {
+                "HEADER": {
+                    "DATE-OF-REQUEST": "17-04-2026",
+                    "DATE-OF-ISSUE": "17-04-2026",
+                    "REPORT-ID": "",
+                    "BATCH-ID": "",
+                    "STATUS": "SUCCESS"
+                },
+                "REQUEST": {
+                    "NAME": "",
+                    "DOB": "18-01-2000",
+                    "PAN": "",
+                    "UID": "",
+                    "EMAIL-1": "",
+                    "ADDRESS-1": "adarsh nagar road n 3 Phulwarisharif Patna Bihar 801505",
+                    "PHONE-1": ""
+                },
+                "PERSONAL-INFO-VARIATION": {
+                    "NAME-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "XXXXX",
+                                "REPORTED-DATE": "15-04-2026"
+                            }
+                        ]
+                    },
+                    "ADDRESS-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "ADARSH NAGAR, ROAD N 3, PHULWARI, PATNA, BIHAR, INDIA, 801505 801505 BR",
+                                "REPORTED-DATE": "15-03-2026"
+                            }
+                        ]
+                    },
+                    "PAN-VARIATIONS": {
+                        "VARIATION": {
+                            "VALUE": {},
+                            "REPORTED-DATE": "07-04-2026"
+                        }
+                    },
+                    "UID-VARIATIONS": "",
+                    "DRIVING-LICENSE-VARIATIONS": "",
+                    "DATE-OF-BIRTH-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "18-01-2000",
+                                "REPORTED-DATE": "31-03-2026"
+                            }
+                        ]
+                    },
+                    "VOTER-ID-VARIATIONS": "",
+                    "PASSPORT-VARIATIONS": "",
+                    "PHONE-NUMBER-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "0000000000",
+                                "REPORTED-DATE": "31-03-2026"
+                            }
+                        ]
+                    },
+                    "RATION-CARD-VARIATIONS": "",
+                    "EMAIL-VARIATIONS": {
+                        "VARIATION": {
+                            "VALUE": "someone@gmail.com",
+                            "REPORTED-DATE": "07-04-2026"
+                        }
+                    }
+                },
+                "ACCOUNTS-SUMMARY": {
+                    "DERIVED-ATTRIBUTES": {
+                        "INQURIES-IN-LAST-SIX-MONTHS": "7",
+                        "LENGTH-OF-CREDIT-HISTORY-YEAR": "2",
+                        "LENGTH-OF-CREDIT-HISTORY-MONTH": "5",
+                        "AVERAGE-ACCOUNT-AGE-YEAR": "0",
+                        "AVERAGE-ACCOUNT-AGE-MONTH": "4",
+                        "NEW-ACCOUNTS-IN-LAST-SIX-MONTHS": "13",
+                        "NEW-DELINQ-ACCOUNT-IN-LAST-SIX-MONTHS": "1"
+                    },
+                    "PRIMARY-ACCOUNTS-SUMMARY": {
+                        "PRIMARY-NUMBER-OF-ACCOUNTS": "15",
+                        "PRIMARY-ACTIVE-NUMBER-OF-ACCOUNTS": "12",
+                        "PRIMARY-OVERDUE-NUMBER-OF-ACCOUNTS": "1",
+                        "PRIMARY-SECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "PRIMARY-UNSECURED-NUMBER-OF-ACCOUNTS": "15",
+                        "PRIMARY-UNTAGGED-NUMBER-OF-ACCOUNTS": "0",
+                        "PRIMARY-CURRENT-BALANCE": "0",
+                        "PRIMARY-SANCTIONED-AMOUNT": "0",
+                        "PRIMARY-DISBURSED-AMOUNT": "0"
+                    },
+                    "SECONDARY-ACCOUNTS-SUMMARY": {
+                        "SECONDARY-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-ACTIVE-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-OVERDUE-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-SECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-UNSECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-UNTAGGED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-CURRENT-BALANCE": "0",
+                        "SECONDARY-SANCTIONED-AMOUNT": "0",
+                        "SECONDARY-DISBURSED-AMOUNT": "0"
+                    }
+                },
+                "EMPLOYMENT-DETAILS": {
+                    "EMPLOYMENT-DETAIL": {
+                        "ACCT-TYPE": "Personal Loan",
+                        "DATE-REPORTED": "31-03-2026",
+                        "OCCUPATION": "SALARIED"
+                    }
+                },
+                "RESPONSES": {
+                    "RESPONSE": [
+                        {
+                            "LOAN-DETAILS": {
+                                "ACCT-NUMBER": "XXXX",
+                                "CREDIT-GUARANTOR": "XXXX",
+                                "ACCT-TYPE": "Personal Loan",
+                                "DATE-REPORTED": "31-03-2026",
+                                "OWNERSHIP-IND": "Individual",
+                                "ACCOUNT-STATUS": "Closed",
+                                "DISBURSED-AMT": "1,221",
+                                "DISBURSED-DT": "05-03-2026",
+                                "LAST-PAYMENT-DATE": "10-03-2026",
+                                "CLOSED-DATE": "10-03-2026",
+                                "INSTALLMENT-AMT": "0/Monthly",
+                                "OVERDUE-AMT": "0",
+                                "WRITE-OFF-AMT": "0",
+                                "SETTLEMENT-AMT": null,
+                                "CURRENT-BAL": "0",
+                                "COMBINED-PAYMENT-HISTORY": "Mar:2026,000/XXX|",
+                                "MATCHED-TYPE": "PRIMARY",
+                                "SECURITY-STATUS": "Un-Secured",
+                                "SUIT-FILED-WILFUL-DEFAULT-STATUS": "No Suit filed",
+                                "WRITTEN-OFF-SETTLED-STATUS": null,
+                                "ORIGINAL-TERM": "0",
+                                "ACTUAL-PAYMENT": "1,313",
+                                "REPAYMENT-TENURE": "6",
+                                "INTEREST-RATE": "41.76",
+                                "CREDIT-LIMIT": "",
+                                "CASH-LIMIT": ""
+                            }
+                        }
+                    ]
+                },
+                "INQUIRY-HISTORY": {
+                    "HISTORY": [
+                        {
+                            "MEMBER-NAME": "XXXX",
+                            "PURPOSE": "Personal Loan",
+                            "AMOUNT": "0",
+                            "REMARK": "—",
+                            "INQUIRY-DATE": "15-04-2026"
+                        }
+                    ]
+                },
+                "SCORES": {
+                    "SCORE": {
+                        "SCORE-TYPE": "PERFORM CONSUMER 2.2",
+                        "SCORE-VALUE": "594",
+                        "SCORE-FACTORS": "SF12|SF32|"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+
+### `crif_json_v6`
+
+```json
+{
+    "INDV-REPORT-FILE": {
+        "INDV-REPORTS": {
+            "INDV-REPORT": {
+                "HEADER": {
+                    "DATE-OF-REQUEST": "17-04-2026",
+                    "DATE-OF-ISSUE": "17-04-2026",
+                    "REPORT-ID": "",
+                    "BATCH-ID": "",
+                    "STATUS": "SUCCESS"
+                },
+                "REQUEST": {
+                    "NAME": "",
+                    "DOB": "18-01-2000",
+                    "PAN": "",
+                    "ADDRESS-1": "adarsh nagar road n 3 Phulwarisharif Patna Bihar 801505",
+                    "PHONE-1": ""
+                },
+                "PERSONAL-INFO-VARIATION": {
+                    "NAME-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "XXXXX",
+                                "REPORTED-DATE": "15-04-2026"
+                            }
+                        ]
+                    },
+                    "ADDRESS-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "ADARSH NAGAR, ROAD N 3, PHULWARI, PATNA, BIHAR, INDIA, 801505 801505 BR",
+                                "REPORTED-DATE": "15-03-2026"
+                            }
+                        ]
+                    },
+                    "PAN-VARIATIONS": {
+                        "VARIATION": {
+                            "VALUE": "XXXXXX",
+                            "REPORTED-DATE": "07-04-2026"
+                        }
+                    },
+                    "UID-VARIATIONS": "",
+                    "DRIVING-LICENSE-VARIATIONS": "",
+                    "DATE-OF-BIRTH-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "18-01-2000",
+                                "REPORTED-DATE": "31-03-2026"
+                            }
+                        ]
+                    },
+                    "VOTER-ID-VARIATIONS": "",
+                    "PASSPORT-VARIATIONS": "",
+                    "PHONE-NUMBER-VARIATIONS": {
+                        "VARIATION": [
+                            {
+                                "VALUE": "0000000000",
+                                "REPORTED-DATE": "31-03-2026"
+                            }
+                        ]
+                    },
+                    "RATION-CARD-VARIATIONS": "",
+                    "EMAIL-VARIATIONS": {
+                        "VARIATION": {
+                            "VALUE": "someone@gmail.com",
+                            "REPORTED-DATE": "07-04-2026"
+                        }
+                    }
+                },
+                "ACCOUNTS-SUMMARY": {
+                    "DERIVED-ATTRIBUTES": {
+                        "INQURIES-IN-LAST-SIX-MONTHS": "7",
+                        "LENGTH-OF-CREDIT-HISTORY-YEAR": "2",
+                        "LENGTH-OF-CREDIT-HISTORY-MONTH": "5",
+                        "AVERAGE-ACCOUNT-AGE-YEAR": "0",
+                        "AVERAGE-ACCOUNT-AGE-MONTH": "4",
+                        "NEW-ACCOUNTS-IN-LAST-SIX-MONTHS": "13",
+                        "NEW-DELINQ-ACCOUNT-IN-LAST-SIX-MONTHS": "1"
+                    },
+                    "PRIMARY-ACCOUNTS-SUMMARY": {
+                        "PRIMARY-NUMBER-OF-ACCOUNTS": "15",
+                        "PRIMARY-ACTIVE-NUMBER-OF-ACCOUNTS": "12",
+                        "PRIMARY-OVERDUE-NUMBER-OF-ACCOUNTS": "1",
+                        "PRIMARY-SECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "PRIMARY-UNSECURED-NUMBER-OF-ACCOUNTS": "15",
+                        "PRIMARY-UNTAGGED-NUMBER-OF-ACCOUNTS": "0",
+                        "PRIMARY-CURRENT-BALANCE": "0",
+                        "PRIMARY-SANCTIONED-AMOUNT": "0",
+                        "PRIMARY-DISBURSED-AMOUNT": "0"
+                    },
+                    "SECONDARY-ACCOUNTS-SUMMARY": {
+                        "SECONDARY-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-ACTIVE-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-OVERDUE-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-SECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-UNSECURED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-UNTAGGED-NUMBER-OF-ACCOUNTS": "0",
+                        "SECONDARY-CURRENT-BALANCE": "0",
+                        "SECONDARY-SANCTIONED-AMOUNT": "0",
+                        "SECONDARY-DISBURSED-AMOUNT": "0"
+                    }
+                },
+                "EMPLOYMENT-DETAILS": {
+                    "EMPLOYMENT-DETAIL": {
+                        "ACCT-TYPE": "Personal Loan",
+                        "DATE-REPORTED": "31-03-2026",
+                        "OCCUPATION": "SALARIED"
+                    }
+                },
+                "RESPONSES": {
+                    "RESPONSE": [
+                        {
+                            "LOAN-DETAILS": {
+                                "ACCT-NUMBER": "XXXX",
+                                "CREDIT-GUARANTOR": "XXXX",
+                                "ACCT-TYPE": "Personal Loan",
+                                "DATE-REPORTED": "31-03-2026",
+                                "OWNERSHIP-IND": "Individual",
+                                "ACCOUNT-STATUS": "Closed",
+                                "DISBURSED-AMT": "1,221",
+                                "DISBURSED-DT": "05-03-2026",
+                                "LAST-PAYMENT-DATE": "10-03-2026",
+                                "CLOSED-DATE": "10-03-2026",
+                                "INSTALLMENT-AMT": "0/Monthly",
+                                "OVERDUE-AMT": "0",
+                                "WRITE-OFF-AMT": "0",
+                                "SETTLEMENT-AMT": null,
+                                "CURRENT-BAL": "0",
+                                "COMBINED-PAYMENT-HISTORY": "Mar:2026,000/XXX|",
+                                "MATCHED-TYPE": "PRIMARY",
+                                "SECURITY-STATUS": "Un-Secured",
+                                "SUIT-FILED-WILFUL-DEFAULT-STATUS": "No Suit filed",
+                                "WRITTEN-OFF-SETTLED-STATUS": null,
+                                "ORIGINAL-TERM": "0",
+                                "ACTUAL-PAYMENT": "1,313",
+                                "REPAYMENT-TENURE": "6",
+                                "INTEREST-RATE": "41.76",
+                                "CREDIT-LIMIT": "",
+                                "CASH-LIMIT": ""
+                            }
+                        }
+                    ]
+                },
+                "INQUIRY-HISTORY": {
+                    "HISTORY": [
+                        {
+                            "MEMBER-NAME": "XXXX",
+                            "PURPOSE": "Personal Loan",
+                            "AMOUNT": "0",
+                            "REMARK": "—",
+                            "INQUIRY-DATE": "15-04-2026"
+                        }
+                    ]
+                },
+                "SCORES": {
+                    "SCORE": [
+                        {
+                            "SCORE-TYPE": "PERFORM CONSUMER 2.2",
+                            "SCORE-VALUE": "594",
+                            "SCORE-FACTORS": "SF12|SF32|"
+                        },
+                        {
+                            "SCORE-TYPE": "PERFORM CASHFLOW 1.0",
+                            "SCORE-VALUE": "640",
+                            "SCORE-FACTORS": "SF03|"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+```
+
+
+### `crif_json_v7`
+
+```json
+{
+    "personalInfo": {
+        "variations": {
+            "NAME-VARIATIONS": [
+                {
+                    "VALUE": "XXXXX",
+                    "REPORTED-DATE": "15-04-2026"
+                }
+            ],
+            "ADDRESS-VARIATIONS": [
+                {
+                    "VALUE": "ADARSH NAGAR, ROAD N 3, PHULWARI, PATNA, BIHAR, INDIA, 801505 801505 BR",
+                    "REPORTED-DATE": "15-03-2026"
+                }
+            ],
+            "PAN-VARIATIONS": [
+                {
+                    "VALUE": "XXXXXX",
+                    "REPORTED-DATE": "07-04-2026"
+                }
+            ],
+            "UID-VARIATIONS": [],
+            "CKYC-VARIATIONS": [
+                {
+                    "VALUE": "XXXXXX",
+                    "REPORTED-DATE": "31-03-2026"
+                }
+            ],
+            "DRIVING-LICENSE-VARIATIONS": [],
+            "VOTER-ID-VARIATIONS": [],
+            "PASSPORT-VARIATIONS": [],
+            "RATION-CARD-VARIATIONS": [],
+            "DATE-OF-BIRTH-VARIATIONS": [
+                {
+                    "VALUE": "18-01-2000",
+                    "REPORTED-DATE": "31-03-2026"
+                }
+            ],
+            "PHONE-NUMBER-VARIATIONS": [
+                {
+                    "VALUE": "0000000000",
+                    "REPORTED-DATE": "31-03-2026"
+                }
+            ],
+            "EMAIL-VARIATIONS": [
+                {
+                    "VALUE": "someone@gmail.com",
+                    "REPORTED-DATE": "07-04-2026"
+                }
+            ]
+        },
+        "summary": {
+            "PRIMARY-ACCOUNTS-SUMMARY": {
+                "NUMBER-OF-ACCOUNTS": "15",
+                "ACTIVE-ACCOUNTS": "12",
+                "OVERDUE-ACCOUNTS": "1",
+                "SECURED-ACCOUNTS": "0",
+                "UNSECURED-ACCOUNTS": "15",
+                "UNTAGGED-ACCOUNTS": "0",
+                "TOTAL-CURRENT-BALANCE": "0",
+                "TOTAL-SANCTIONED-AMT": "0",
+                "TOTAL-DISBURSED-AMT": "0"
+            },
+            "SECONDARY-ACCOUNTS-SUMMARY": {
+                "NUMBER-OF-ACCOUNTS": "0",
+                "ACTIVE-ACCOUNTS": "0",
+                "OVERDUE-ACCOUNTS": "0",
+                "SECURED-ACCOUNTS": "0",
+                "UNSECURED-ACCOUNTS": "0",
+                "UNTAGGED-ACCOUNTS": "0",
+                "TOTAL-CURRENT-BALANCE": "0",
+                "TOTAL-SANCTIONED-AMT": "0",
+                "TOTAL-DISBURSED-AMT": "0"
+            }
+        }
+    },
+    "score": 712,
+    "accounts": [
+        {
+            "ACCT-NUMBER": "XXXX",
+            "CREDIT-GUARANTOR": "XXXX",
+            "ACCT-TYPE": "Personal Loan",
+            "DATE-REPORTED": "31-03-2026",
+            "OWNERSHIP-IND": "Individual",
+            "ACCOUNT-STATUS": "Active",
+            "DISBURSED-AMT": "1,221",
+            "DISBURSED-DT": "05-03-2026",
+            "LAST-PAYMENT-DATE": "10-03-2026",
+            "CLOSED-DATE": "",
+            "INSTALLMENT-AMT": "250/Monthly",
+            "OVERDUE-AMT": "0",
+            "WRITE-OFF-AMT": "0",
+            "PRINCIPAL-WRITE-OFF-AMT": "0",
+            "SETTLEMENT-AMT": "",
+            "CURRENT-BAL": "980",
+            "COMBINED-PAYMENT-HISTORY": "Mar:2026,000/STD|Feb:2026,000/STD|",
+            "SECURITY-STATUS": "Un-Secured",
+            "SECURITY-DETAILS": [
+                {
+                    "SECURITY-TYPE": "",
+                    "SECURITY-VALUE": ""
+                }
+            ],
+            "SUIT-FILED_WILFUL-DEFAULT": "No Suit filed",
+            "WRITTEN-OFF-SETTLED-STATUS": null,
+            "ORIGINAL-TERM": "6",
+            "ACTUAL-PAYMENT": "250",
+            "INTEREST-RATE": "41.76",
+            "CREDIT-LIMIT": "",
+            "CASH-LIMIT": "",
+            "OCCUPATION": "Salaried",
+            "INCOME-FREQUENCY": "Monthly",
+            "INCOME-AMOUNT": "25,000"
+        }
+    ],
+    "enquiries": [
+        {
+            "MEMBER-NAME": "XXXX",
+            "PURPOSE": "Personal Loan",
+            "AMOUNT": "0",
+            "INQUIRY-DATE": "15-04-2026"
+        }
+    ]
+}
+```
+
+
+
+### `crif_json_v8`
+
+```json
+{
+    "result": {
+        "applicant_input": {
+            "full_name": "XXXXX",
+            "dob": "18-01-2000",
+            "gender": "Male"
+        },
+        "profile": {
+            "names": [
+                {
+                    "value": "XXXXX",
+                    "reported_date": "15-04-2026"
+                }
+            ],
+            "dobs": [
+                {
+                    "value": "18-01-2000",
+                    "reported_date": "31-03-2026"
+                }
+            ],
+            "addresses": [
+                {
+                    "address": "ADARSH NAGAR, ROAD N 3, PHULWARI, PATNA, BIHAR, INDIA, 801505 BR ",
+                    "address_type": "Residence Address",
+                    "state": "BR",
+                    "pincode": "801505",
+                    "reported_date": "15-03-2026"
+                }
+            ],
+            "identifiers": [
+                {
+                    "type": "01",
+                    "value": "XXXXXXXXXX",
+                    "reported_date": "07-04-2026"
+                }
+            ],
+            "phones": [
+                {
+                    "type": "Mobile Phone",
+                    "value": "0000000000",
+                    "reported_date": "31-03-2026"
+                }
+            ],
+            "emails": [
+                {
+                    "value": "someone@gmail.com",
+                    "reported_date": "07-04-2026"
+                }
+            ],
+            "employment": [
+                {
+                    "occupation": "Salaried",
+                    "occupation_raw": "Salaried",
+                    "income": "25,000",
+                    "income_frequency": "Monthly",
+                    "reported_date": "31-03-2026"
+                }
+            ]
+        },
+        "score": {
+            "value": "712",
+            "version": "PERFORM CONSUMER 2.2"
+        },
+        "accounts": [
+            {
+                "account_number_masked": "XXXX",
+                "account_type": {
+                    "name": "Personal Loan"
+                },
+                "account_type_raw": "Personal Loan",
+                "ownership": "Individual",
+                "ownership_raw": "Individual",
+                "lender_name": "XXXX",
+                "opened_date": "05-03-2026",
+                "closed_date": "",
+                "reported_date": "31-03-2026",
+                "last_payment_date": "10-03-2026",
+                "last_payment_amount": "250",
+                "sanctioned_amount": "1,221",
+                "current_balance": "980",
+                "overdue_amount": "0",
+                "written_off_amount": "0",
+                "written_off_principal": "0",
+                "settlement_amount": "",
+                "credit_limit": "",
+                "cash_limit": "",
+                "interest_rate": "41.76",
+                "tenure_months": "6",
+                "emi_amount": "250/Monthly/Monthly",
+                "emi_frequency": "Monthly",
+                "written_off_settled_status_raw": null,
+                "suit_filed_status_raw": "No Suit filed",
+                "collateral": {
+                    "type": "",
+                    "value": ""
+                },
+                "payment_history": [
+                    {
+                        "month": "03-2026",
+                        "dpd": "",
+                        "asset_class": "000/STD"
+                    },
+                    {
+                        "month": "02-2026",
+                        "dpd": "",
+                        "asset_class": "000/STD"
+                    }
+                ]
+            }
+        ],
+        "enquiries": [
+            {
+                "date": "15-04-2026",
+                "lender_name": "XXXX",
+                "purpose_raw": "Personal Loan",
+                "amount": "0"
+            }
+        ],
+        "report": {},
+        "summary": {},
+        "bureau_reported_summary": {}
     }
 }
 ```

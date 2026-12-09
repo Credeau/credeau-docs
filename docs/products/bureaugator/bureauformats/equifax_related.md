@@ -650,3 +650,387 @@ Equifax provides credit reports in JSON format with comprehensive consumer credi
     }
 }
 ```
+
+### `equifax_hardpull_json_v2`
+
+```json
+{
+    "CCRResponse": {
+        "Status": "1",
+        "CIRReportDataLst": [
+            {
+                "CIRReportData": {
+                    "IDAndContactInfo": {
+                        "PersonalInfo": {
+                            "Name": {
+                                "FullName": "XXXXX"
+                            },
+                            "DateOfBirth": "1991-01-01",
+                            "Gender": "Male",
+                            "Occupation": "Salaried",
+                            "TotalIncome": "25000"
+                        },
+                        "IdentityInfo": {
+                            "PANId": [
+                                {
+                                    "seq": "1",
+                                    "ReportedDate": "2026-03-31",
+                                    "IdNumber": "XXXXX"
+                                }
+                            ],
+                            "NationalIDCard": [
+                                {
+                                    "seq": "1",
+                                    "ReportedDate": "2026-03-23",
+                                    "IdNumber": "XXXXXXXXXXXX"
+                                }
+                            ]
+                        },
+                        "AddressInfo": [
+                            {
+                                "Seq": "1",
+                                "ReportedDate": "2026-03-31",
+                                "Address": "456/10 CHHOTU RAM NAGAR BAHADURGARH ROHTAK HARYANA 124507",
+                                "State": "HR",
+                                "Postal": "124507",
+                                "Type": "Permanent"
+                            }
+                        ],
+                        "PhoneInfo": [
+                            {
+                                "seq": "1",
+                                "typeCode": "M",
+                                "ReportedDate": "2026-02-07",
+                                "Number": "0000000000"
+                            }
+                        ],
+                        "EmailAddressInfo": [
+                            {
+                                "seq": "1",
+                                "ReportedDate": "2024-11-30",
+                                "EmailAddress": "XXXXX@GMAIL.COM"
+                            }
+                        ]
+                    },
+                    "ScoreDetails": [
+                        {
+                            "Type": "ERS",
+                            "Version": "4.0",
+                            "Name": "ERS4.0",
+                            "Value": "746"
+                        }
+                    ],
+                    "Enquiries": [
+                        {
+                            "seq": "1",
+                            "Institution": "FINANCE",
+                            "Date": "2025-11-16",
+                            "Time": "12:49",
+                            "RequestPurpose": "05",
+                            "Amount": "40000"
+                        }
+                    ],
+                    "RetailAccountDetails": [
+                        {
+                            "seq": "1",
+                            "AccountNumber": "**********",
+                            "Institution": "FINANCE",
+                            "AccountType": "Personal Loan",
+                            "OwnershipType": "Individual",
+                            "Open": "Yes",
+                            "AccountStatus": "Current Account",
+                            "SuitFiledStatus": "",
+                            "SanctionAmount": "4000",
+                            "HighCredit": "4000",
+                            "CreditLimit": "",
+                            "CashLimit": "",
+                            "Balance": "4000",
+                            "PastDueAmount": "0",
+                            "WriteOffAmount": "",
+                            "SettlementAmount": "",
+                            "InstallmentAmount": "800",
+                            "InterestRate": "",
+                            "RepaymentTenure": "6",
+                            "TermFrequency": "Monthly",
+                            "CollateralType": "",
+                            "CollateralValue": "",
+                            "DateOpened": "2026-03-24",
+                            "DateClosed": "",
+                            "DateReported": "2026-03-31",
+                            "LastPaymentDate": "",
+                            "LastPayment": "",
+                            "History48Months": [
+                                {
+                                    "key": "03-26",
+                                    "PaymentStatus": "000",
+                                    "SuitFiledStatus": "*",
+                                    "AssetClassificationStatus": "*"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}
+```
+
+### `equifax_hardpull_json_v3`
+
+Two layouts are accepted, with no key conversion:
+
+- `raw_data.data.cCRResponse.cIRReportDataLst[0].cIRReportData` (wrapped in `data`)
+- `raw_data.cCRResponse.cIRReportDataLst[0].cIRReportData` (no `data` wrapper)
+
+Format 1: with the `data` wrapper
+
+```json
+{
+    "data": {
+        "cCRResponse": {
+            "status": "1",
+            "cIRReportDataLst": [
+                {
+                    "cIRReportData": {
+                        "iDAndContactInfo": {
+                            "personalInfo": {
+                                "name": {
+                                    "fullName": "XXXXX"
+                                },
+                                "dateOfBirth": "1991-01-01",
+                                "gender": "Male",
+                                "occupation": "",
+                                "totalIncome": "25000"
+                            },
+                            "identityInfo": {
+                                "pANId": [
+                                    {
+                                        "seq": "1",
+                                        "reportedDate": "2026-03-31",
+                                        "idNumber": "XXXXX"
+                                    }
+                                ],
+                                "nationalIDCard": [
+                                    {
+                                        "seq": "1",
+                                        "reportedDate": "2026-03-23",
+                                        "idNumber": "XXXXXXXXXXXX"
+                                    }
+                                ]
+                            },
+                            "addressInfo": [
+                                {
+                                    "seq": "1",
+                                    "reportedDate": "2026-03-31",
+                                    "address": "456/10 CHHOTU RAM NAGAR BAHADURGARH ROHTAK HARYANA 124507",
+                                    "state": "HR",
+                                    "postal": "124507",
+                                    "type": "Permanent"
+                                }
+                            ],
+                            "phoneInfo": [
+                                {
+                                    "seq": "1",
+                                    "typeCode": "M",
+                                    "reportedDate": "2026-02-07",
+                                    "number": "0000000000"
+                                }
+                            ],
+                            "emailAddressInfo": [
+                                {
+                                    "seq": "1",
+                                    "reportedDate": "2024-11-30",
+                                    "emailAddress": "XXXXX@GMAIL.COM"
+                                }
+                            ]
+                        },
+                        "scoreDetails": [
+                            {
+                                "type": "ERS",
+                                "version": "4.0",
+                                "name": "ERS4.0",
+                                "value": "746"
+                            }
+                        ],
+                        "enquiries": [
+                            {
+                                "seq": "1",
+                                "institution": "FINANCE",
+                                "date": "2025-11-16",
+                                "time": "12:49",
+                                "requestPurpose": "05",
+                                "amount": "40000"
+                            }
+                        ],
+                        "retailAccountDetails": [
+                            {
+                                "seq": "1",
+                                "accountNumber": "**********",
+                                "institution": "FINANCE",
+                                "accountType": "Personal Loan",
+                                "ownershipType": "Individual",
+                                "open": "Yes",
+                                "accountStatus": "Standard",
+                                "suitFiledStatus": "",
+                                "sanctionAmount": "4000",
+                                "highCredit": "4000",
+                                "creditLimit": "",
+                                "cashLimit": "",
+                                "balance": "4000",
+                                "pastDueAmount": "0",
+                                "writeOffAmount": "",
+                                "settlementAmount": "",
+                                "installmentAmount": "800",
+                                "interestRate": "",
+                                "repaymentTenure": "6",
+                                "termFrequency": "Monthly",
+                                "collateralType": "",
+                                "collateralValue": "",
+                                "dateOpened": "2026-03-24",
+                                "dateClosed": "",
+                                "dateReported": "2026-03-31",
+                                "lastPaymentDate": "",
+                                "lastPayment": "",
+                                "history48Months": [
+                                    {
+                                        "key": "03-26",
+                                        "paymentStatus": "000",
+                                        "suitFiledStatus": "*",
+                                        "assetClassificationStatus": "*"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
+```
+
+Format 2: without the `data` wrapper
+
+```json
+{
+    "cCRResponse": {
+        "status": "1",
+        "cIRReportDataLst": [
+            {
+                "cIRReportData": {
+                    "iDAndContactInfo": {
+                        "personalInfo": {
+                            "name": {
+                                "fullName": "XXXXX"
+                            },
+                            "dateOfBirth": "1991-01-01",
+                            "gender": "Male",
+                            "occupation": "",
+                            "totalIncome": "25000"
+                        },
+                        "identityInfo": {
+                            "pANId": [
+                                {
+                                    "seq": "1",
+                                    "reportedDate": "2026-03-31",
+                                    "idNumber": "XXXXX"
+                                }
+                            ],
+                            "nationalIDCard": [
+                                {
+                                    "seq": "1",
+                                    "reportedDate": "2026-03-23",
+                                    "idNumber": "XXXXXXXXXXXX"
+                                }
+                            ]
+                        },
+                        "addressInfo": [
+                            {
+                                "seq": "1",
+                                "reportedDate": "2026-03-31",
+                                "address": "456/10 CHHOTU RAM NAGAR BAHADURGARH ROHTAK HARYANA 124507",
+                                "state": "HR",
+                                "postal": "124507",
+                                "type": "Permanent"
+                            }
+                        ],
+                        "phoneInfo": [
+                            {
+                                "seq": "1",
+                                "typeCode": "M",
+                                "reportedDate": "2026-02-07",
+                                "number": "0000000000"
+                            }
+                        ],
+                        "emailAddressInfo": [
+                            {
+                                "seq": "1",
+                                "reportedDate": "2024-11-30",
+                                "emailAddress": "XXXXX@GMAIL.COM"
+                            }
+                        ]
+                    },
+                    "scoreDetails": [
+                        {
+                            "type": "ERS",
+                            "version": "4.0",
+                            "name": "ERS4.0",
+                            "value": "746"
+                        }
+                    ],
+                    "enquiries": [
+                        {
+                            "seq": "1",
+                            "institution": "FINANCE",
+                            "date": "2025-11-16",
+                            "time": "12:49",
+                            "requestPurpose": "05",
+                            "amount": "40000"
+                        }
+                    ],
+                    "retailAccountDetails": [
+                        {
+                            "seq": "1",
+                            "accountNumber": "**********",
+                            "institution": "FINANCE",
+                            "accountType": "Personal Loan",
+                            "ownershipType": "Individual",
+                            "open": "Yes",
+                            "accountStatus": "Standard",
+                            "suitFiledStatus": "",
+                            "sanctionAmount": "4000",
+                            "highCredit": "4000",
+                            "creditLimit": "",
+                            "cashLimit": "",
+                            "balance": "4000",
+                            "pastDueAmount": "0",
+                            "writeOffAmount": "",
+                            "settlementAmount": "",
+                            "installmentAmount": "800",
+                            "interestRate": "",
+                            "repaymentTenure": "6",
+                            "termFrequency": "Monthly",
+                            "collateralType": "",
+                            "collateralValue": "",
+                            "dateOpened": "2026-03-24",
+                            "dateClosed": "",
+                            "dateReported": "2026-03-31",
+                            "lastPaymentDate": "",
+                            "lastPayment": "",
+                            "history48Months": [
+                                {
+                                    "key": "03-26",
+                                    "paymentStatus": "000",
+                                    "suitFiledStatus": "*",
+                                    "assetClassificationStatus": "*"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}
+```
