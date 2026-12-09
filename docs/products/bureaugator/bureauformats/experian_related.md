@@ -1166,3 +1166,118 @@ Experian delivers credit information through their INProfileResponse format, ava
 </INProfileResponse>
 </processReturn></processResponse></soapenv:Body></soapenv:Envelope>
 ```
+
+### `experian_softpull_json_v4`
+
+```json
+{
+    "consumerResponse": {
+        "consumerResponse": {
+            "conscred": [
+                {
+                    "accountNumber": "XXXXXX9608",
+                    "accountType": "5",
+                    "accountholdertypecode": "1",
+                    "accountOpenDate": "19032026",
+                    "accountClosedDate": "",
+                    "lastReportedDate": "31032026",
+                    "currentBalance": "125180",
+                    "accountStatusDetailCode": "59",
+                    "creditor": {
+                        "creditorName": "XXXXXXXXXX",
+                        "creditorSubscriberCodeCBV2": "NBFXXXXXXXXXXX"
+                    },
+                    "payterms": {
+                        "interestRate": "36",
+                        "paymentFrequency": "6",
+                        "collateral": "",
+                        "collateralAmt": ""
+                    },
+                    "bpaygrid": [
+                        {
+                            "daysPastDue": "0",
+                            "assetClassification": "S",
+                            "hdetails": {
+                                "accountDate": "31032026",
+                                "indiaCreditLimitAmt": "",
+                                "indiaSanctionedAmt": "125181",
+                                "indiaAmountPastDue": "0",
+                                "indiaTotWriteOffAmt": "",
+                                "indiaPrincWriteOffAmt": "",
+                                "indiaSettlAmt": "",
+                                "indiaCashLimitAmt": "",
+                                "indiaRepaymTenure": "12",
+                                "indiaEMIAmt": "11500",
+                                "lastPaymentDate": "10032026",
+                                "lastPaymentAmt": "11500",
+                                "suitFiledWilfulDefaultWrittenOffStatus": "00"
+                            }
+                        },
+                        {
+                            "daysPastDue": "0",
+                            "assetClassification": "S",
+                            "hdetails": {
+                                "accountDate": "28022026"
+                            }
+                        }
+                    ],
+                    "borrower": [
+                        {
+                            "borrowerDOB": "01011991",
+                            "borrowerGender": "2",
+                            "borrowerLastReportedDate": "31032026",
+                            "borrowerWebAddress": "someone@gmail.com",
+                            "borrowerOccupationCode": "1",
+                            "borrowerIncomeAmt": "25000",
+                            "borrowernm": [
+                                {
+                                    "firstGivenName": "XXXXX",
+                                    "middleName": "",
+                                    "familyName": "XXXXX"
+                                }
+                            ],
+                            "bidcards": [
+                                {
+                                    "idNumberType": "10",
+                                    "indiaIdNumber": "XXXXXXXXXX"
+                                }
+                            ],
+                            "borrowerph": [
+                                {
+                                    "phoneType": "6",
+                                    "phoneNumber": "0000000000"
+                                }
+                            ],
+                            "borrowerad": [
+                                {
+                                    "indiaAddressL1": "456/10 CHHOTU RAM NAGAR",
+                                    "indiaAddressL2": "BAHADURGARH",
+                                    "indiaAddressL3": "",
+                                    "localityName": "ROHTAK",
+                                    "landmark": "",
+                                    "postalCode": "124507",
+                                    "regionCode": "6",
+                                    "addrType": "2",
+                                    "asOfDate": "31032026"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "modelscr": {
+                "modelNameCd": "XXXXX",
+                "modelScoreValue": "746"
+            },
+            "enqrhist": [
+                {
+                    "enquiryDate": "15042026",
+                    "enquiryAccountType": "5",
+                    "enquiryAmount": "40000",
+                    "bureauMemberName": "XXXXXXXXXX"
+                }
+            ]
+        }
+    }
+}
+```
