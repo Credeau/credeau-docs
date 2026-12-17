@@ -66,8 +66,8 @@ Refer to the [BRE API authentication](../index.md#authentication) for headers re
         "loan_counter": <loan_counter>,
         "previous_loan_amount": <previous_loan_amount>,
         "external": {
-            "bureau_type": "<bureau_report_format>",
-            "bureau_raw_json": "<bureau_raw_json_report>"
+            "bureau_type": "<bureau_format_name>",
+            "bureau_raw_json": "<base64_encoded_raw_bureau_report>"
         }
     }
 }
@@ -78,6 +78,30 @@ Refer to the [BRE API authentication](../index.md#authentication) for headers re
 > Bureau data should be provided in the `external` section of the request payload once the user has completed **45 days** since their first loan disbursement. This allows the Repeat BRE to run Bureau Intelligence checks and incorporate bureau-based variables into the decision-making process.
 >
 > If the bureau fields are not provided or are left empty, the request will be treated as a user who has completed less than 45 days since their first loan disbursement, and the decision will be generated without considering bureau-based variables.
+
+> ⚠️ **Note**
+>
+> We support multiple bureau formats. Please explore the format types for each bureau to find the one that matches your report structure and will go as `bureau_format_name` in request_payload:
+> 
+> - **CIBIL (TransUnion)**: [View supported formats](./../../../bureaugator/bureauformats/cibil_related.md) - JSON format with TUEF structure
+> - **CRIF**: [View supported formats](./../../../bureaugator/bureauformats/crif_related.md) - Multiple JSON variations and XML formats
+> - **Experian**: [View supported formats](./../../../bureaugator/bureauformats/experian_related.md) - JSON and XML formats with CAIS/CAPS structure
+> - **Equifax**: [View supported formats](./../../../bureaugator/bureauformats/equifax_related.md) - JSON formats with ERS scoring
+>
+> If none of these formats match your bureau report structure, please send your sample bureau report file to **tech@credeau.com** for format analysis and support.
+
+Encoding a bureau report (Python):
+
+```python
+import base64
+
+def encode_base64(data: str, encoding: str='utf-8') -> str:
+    '''
+    Convert given string into base64 encoded string
+    '''
+    b64_encoded_data = base64.b64encode(bytes(data, encoding=encoding))
+    return b64_encoded_data.decode(encoding)
+```
 
 ## Input Data Parameters
 
