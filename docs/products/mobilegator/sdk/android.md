@@ -167,6 +167,22 @@ Disable syncs function disable the sync functionality for the categories passed 
     deviceDataManager.disableSyncs(new String[]{"sms", "contacts", "call_logs"});
     ```
 
+
+### To send additional headers with SDK requests:
+
+
+`setAdditionalHeaders` function adds your own HTTP headers to every sync request made by the SDK. Pass the headers as a JSON string. This function needs to be called before the `startBackGroundSyncProcess` or `syncAllData` functions.
+
+=== "MainActivity.java"
+
+    ```java
+    deviceDataManager.setAdditionalHeaders("{\"x-api-key\": \"<YOUR_API_KEY>\"}");
+    ```
+
+> Note:
+
+> - Headers used by the SDK, such as `x-auth-token-sdk`, `x-client-id` and `Content-Type`, cannot be set. Invalid headers throw an `IllegalArgumentException`.
+
 ### To start iterative sync process:
 
 
